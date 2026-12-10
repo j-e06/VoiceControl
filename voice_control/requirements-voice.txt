@@ -1,0 +1,4 @@
+# Existing (unchanged): numpy sounddevice torch silero-vad jsonschema piper-tts gpiozero
+# and the `needle` package (Whistle STT + Needle function calling).
+# New, optional (recommended for accuracy):
+faster-whisper>=1.0

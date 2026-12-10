@@ -1,0 +1,47 @@
+[
+  {
+    "name": "blink_led",
+    "description": "Blink an LED connected to Raspberry Pi BCM GPIO 14 for one second.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "pin": {
+          "type": "integer",
+          "enum": [14],
+          "description": "BCM GPIO pin number."
+        }
+      },
+      "required": ["pin"],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "move_robot",
+    "description": "Move the robot forward, backward, turn left or right for a specified number of seconds, or stop its motion immediately. Use stop without a duration to stop.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "direction": {
+          "type": "string",
+          "enum": ["forward", "backward", "left", "right", "stop"],
+          "description": "Robot movement direction."
+        },
+        "mvtime": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 30,
+          "description": "Movement duration in seconds; omit to use one second. Unused for stop."
+        }
+      },
+      "required": ["direction"],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "hello_user",
+    "description": "Says hello to the user in response to hello, hi, terve, moi, saatana",
+    "parameters": {
+      "additionalProperties": false
+    }
+  }
+]

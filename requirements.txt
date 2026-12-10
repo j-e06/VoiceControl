@@ -1,8 +1,7 @@
-piper-tts
 cactus-needle[mic]
-gpiozero
 silero-vad[audio]
 sounddevice
-jsonschema
 torch
 numpy
+jsonschema
+gpiozero

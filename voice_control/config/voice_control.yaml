@@ -1,0 +1,38 @@
+# Usage: ros2 run voice_control voice_control_node --ros-args --params-file config/voice_control.yaml
+# Every key is optional; values shown are the defaults.
+voice_control:
+  ros__parameters:
+    wake_word: "Lena"
+    wake_aliases: ["lina", "leena", "lenna", "lana", "laina", "elena"]
+    require_wake_word: true
+    command_timeout: 7.0            # follow-up window (s) without wake word
+    # motion
+    max_motion_seconds: 15.0
+    default_motion_seconds: 1.0
+    linear_speed: 0.075
+    angular_speed: 0.4
+    motion_max_age_seconds: 6.0
+    # microphone / VAD
+    microphone_device: -1
+    vad_threshold: 0.5
+    vad_silence_ms: 800             # raise if sentences get cut off, lower for latency
+    min_utterance_rms: 0.004        # raise in noisy rooms
+    # speech recognition: auto | whistle | faster_whisper
+    stt_backend: "auto"
+    whisper_model: "base.en"        # small.en is more accurate, ~3x slower
+    whisper_threads: 3
+    barge_in_stop: true
+    # speech output
+    tts_enabled: true
+    tts_model: ""                   # empty = <share>/models/piper/en_US-arctic-medium.onnx
+    tts_volume: 3.0
+    tts_length_scale: 1.0
+    tts_device: ""                  # e.g. "plughw:1,0"
+    # local function-calling model
+    needle_enabled: true
+    needle_min_confidence: 0.5
+    # optional open-ended conversation (off by default)
+    llm_enabled: false
+    llm_base_url: "https://api.openai.com/v1"   # or http://localhost:11434/v1 (Ollama)
+    llm_model: "gpt-4o-mini"
+    llm_api_key_env: "OPENAI_API_KEY"
